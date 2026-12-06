@@ -62,6 +62,10 @@
     .gallery.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
     .gallery.phones { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     @media (min-width: 820px) { .gallery.phones { grid-template-columns: repeat(5, 1fr); } }
+    .media { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    .media .clip { width: min(100%, 300px); }
+    .media .banner { flex: 1 1 360px; }
+    video { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; }
     figure { margin: 0; }
     figure a { display: block; }
     figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
@@ -75,17 +79,18 @@
 <body>
   <header class="wrap">
     <h1>Ertuğrul Erzin</h1>
-    <p>Ağ araçları, akıllı TV kumandası, video ve altyazı uygulamaları. iPhone, Mac, Android ve Windows için geliştirdiğim projeler.</p>
+    <p>Ağ araçları, VPN, uzaktan konsol, akıllı TV kumandası, video ve altyazı uygulamaları. iPhone, Mac, Android ve Windows için geliştirdiğim projeler.</p>
     <p class="contact">İletişim: <a href="mailto:ertugrul.erzin@gmail.com">ertugrul.erzin@gmail.com</a></p>
   </header>
 
   <nav class="wrap" role="tablist" aria-label="Projeler">
     <button role="tab" id="tab-routelab" aria-controls="routelab" aria-selected="true"><img src="img/routelab/icon.png" alt="">RouteLab</button>
+    <button role="tab" id="tab-vpn" aria-controls="vpn" aria-selected="false" tabindex="-1"><img src="img/vpn/icon.png" alt="">RouteVPN</button>
+    <button role="tab" id="tab-comport" aria-controls="comport" aria-selected="false" tabindex="-1"><img src="img/comport/icon.png" alt="">COMPort</button>
     <button role="tab" id="tab-kumanda" aria-controls="kumanda" aria-selected="false" tabindex="-1"><img src="img/kumanda/icon.png" alt="">Kumanda</button>
     <button role="tab" id="tab-masaustu" aria-controls="masaustu" aria-selected="false" tabindex="-1">Kumanda Masaüstü</button>
     <button role="tab" id="tab-yakala" aria-controls="yakala" aria-selected="false" tabindex="-1">Yakala</button>
     <button role="tab" id="tab-altyazi" aria-controls="altyazi" aria-selected="false" tabindex="-1">Canlı Altyazı</button>
-    <button role="tab" id="tab-filee" aria-controls="filee" aria-selected="false" tabindex="-1">Filee</button>
   </nav>
 
   <main class="wrap">
@@ -117,6 +122,55 @@
       </div>
     </section>
 
+    <section role="tabpanel" id="vpn" aria-labelledby="tab-vpn" hidden>
+      <div class="intro">
+        <div>
+          <h2><img src="img/vpn/icon.png" alt="">RouteVPN</h2>
+          <p class="tagline">WireGuard tabanlı, her tünelin içini gösteren mesh VPN.</p>
+          <p>Cihazlarınızı nerede olurlarsa olsunlar aynı özel ağda buluşturur. Bağlantı yavaşladığında nedenini gösterir: hangi yol doğrudan, hangisi röle üzerinden, hop hop gecikme, NAT tipi. RouteLab'in ağ teşhis birikimi üzerine kurulu.</p>
+          <ul class="chips"><li>iPhone</li><li>Mac</li><li>Android</li><li>Windows</li><li>Linux</li><li>Geliştiriliyor</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>Mesh ağ</b><span>Cihazlar arasında doğrudan WireGuard tünelleri; gerekirse röle.</span></li>
+          <li><b>Sunucusuz özel ağ</b><span>Kendi cihazınızı ana cihaz yapıp davetle özel ağ kurun.</span></li>
+          <li><b>Yol teşhisi</b><span>Doğrudan / röle, gecikme ve NAT tipini cihaz başına gösterir.</span></li>
+          <li><b>Mesajlaşma</b><span>Ağdaki cihazlar arasında uygulama içinden mesaj.</span></li>
+        </ul>
+      </div>
+      <div class="gallery phones">
+        <figure><img src="img/vpn/home.jpg" alt="RouteVPN iPhone ana ekranı" loading="lazy" width="598" height="1300"><figcaption>iPhone ana ekranı (simülatör)</figcaption></figure>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="comport" aria-labelledby="tab-comport" hidden>
+      <div class="intro">
+        <div>
+          <h2><img src="img/comport/icon.png" alt="">COMPort</h2>
+          <p class="tagline">İnternet üzerinden seri konsol ve uzaktaki ağa güvenli geçit.</p>
+          <p>Yönlendiricinin konsol portuna USB kabloyla bağlanan bir Android telefon, sunucuya kendisi bağlanır; operatör de oradan cihazın konsoluna düşer. GSM üzerinden ve NAT arkasından çalışır. Masaüstü paneli ekran, web, modem, SSH, dosya, mesaj ve teşhisi tek yerde toplar.</p>
+          <ul class="chips"><li>Android</li><li>iPhone</li><li>Masaüstü paneli</li><li>Sunucu</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>Seri konsol</b><span>USB-OTG ile router/switch konsoluna uzaktan erişim.</span></li>
+          <li><b>SSH, web ve modem</b><span>Ağdaki cihazlara, yönetim sayfalarına ve modeme tek yerden.</span></li>
+          <li><b>Uzaktan teşhis</b><span>Wi-Fi, modem, ağ geçidi, DNS, internet ve hız testi birlikte.</span></li>
+          <li><b>Açık onaylı ekran kontrolü</b><span>Telefon kullanıcısı başlatır, izni istediği an kapatır.</span></li>
+          <li><b>Güvenlik</b><span>Cihaza özel donanım anahtarı, kanal bağlama, TOTP ve kurtarma kodları.</span></li>
+        </ul>
+      </div>
+      <div class="media">
+        <figure class="clip"><video controls muted playsinline loop preload="none" poster="video/comport.jpg" width="540" height="960"><source src="video/comport.mp4" type="video/mp4"></video><figcaption>Tanıtım videosu (25 sn)</figcaption></figure>
+        <figure class="banner"><img src="img/comport/feature.jpg" alt="COMPort: konsol geçidi, seri ve ağ" loading="lazy" width="1024" height="500"></figure>
+      </div>
+      <div class="gallery phones">
+        <figure><img src="img/comport/01.jpg" alt="Telefonunuz, uzaktaki ağa geçit" loading="lazy" width="731" height="1300"><figcaption>Konsol</figcaption></figure>
+        <figure><img src="img/comport/02.jpg" alt="SSH, web ve modem erişimi" loading="lazy" width="731" height="1300"><figcaption>Bağlantılar</figcaption></figure>
+        <figure><img src="img/comport/03.jpg" alt="Ağ teşhisi" loading="lazy" width="731" height="1300"><figcaption>Ağ teşhisi</figcaption></figure>
+        <figure><img src="img/comport/05.jpg" alt="Masaüstü paneli" loading="lazy" width="731" height="1300"><figcaption>Panel</figcaption></figure>
+        <figure><img src="img/comport/07.jpg" alt="QR ile kurulum ve 2FA" loading="lazy" width="731" height="1300"><figcaption>QR kurulum ve 2FA</figcaption></figure>
+      </div>
+    </section>
+
     <section role="tabpanel" id="kumanda" aria-labelledby="tab-kumanda" hidden>
       <div class="intro">
         <div>
@@ -133,6 +187,9 @@
           <li><b>Klavye ve dokunmatik</b><span>Telefon klavyesiyle TV'ye yaz; ekranı fare alanı olarak kullan.</span></li>
           <li><b>Birden çok cihaz</b><span>Ağdaki televizyonları bul, aralarında geç, TV'yi ağ üzerinden uyandır.</span></li>
         </ul>
+      </div>
+      <div class="media">
+        <figure class="clip"><video controls muted playsinline loop preload="none" poster="video/kumanda.jpg" width="600" height="1070"><source src="video/kumanda.mp4" type="video/mp4"></video><figcaption>Telefonda aç, TV'de izle (24 sn)</figcaption></figure>
       </div>
       <div class="gallery phones">
         <figure><img src="img/kumanda/shot1.jpg" alt="Kumanda ana ekranı: yön tuşları ve ses" loading="lazy" width="598" height="1300"><figcaption>TV kumandası</figcaption></figure>
@@ -184,12 +241,15 @@
         </ul>
       </div>
       <p class="note">Yakala yalnızca indirme hakkına sahip olduğunuz içerikler içindir.</p>
+      <div class="media">
+        <figure class="clip"><video controls muted playsinline loop preload="none" poster="video/yakala.jpg" width="500" height="1088"><source src="video/yakala.mp4" type="video/mp4"></video><figcaption>Sayfayı aç, video bulunsun, indir (33 sn)</figcaption></figure>
+      </div>
       <div class="gallery phones">
         <figure><img src="img/yakala/home.jpg" alt="Yakala tarayıcı ana ekranı ve nasıl çalışır adımları" loading="lazy" width="598" height="1300"><figcaption>Nasıl çalışır</figcaption></figure>
         <figure><img src="img/yakala/browser.jpg" alt="Tarayıcıda oynayan videonun bulunması" loading="lazy" width="598" height="1300"><figcaption>Oynayan video bulundu</figcaption></figure>
         <figure><img src="img/yakala/downloads.jpg" alt="İndirmeler listesi" loading="lazy" width="598" height="1300"><figcaption>İndirmeler</figcaption></figure>
       </div>
-      <p class="note">Ekran görüntülerinde Apple'ın HLS örnek yayını kullanıldı.</p>
+      <p class="note">Görüntülerde ve videoda Apple'ın HLS örnek yayını kullanıldı.</p>
     </section>
 
     <section role="tabpanel" id="altyazi" aria-labelledby="tab-altyazi" hidden>
@@ -215,27 +275,6 @@
       <p class="note">Görseller temsilidir: altyazı kutusu uygulamanın kendi görünümüyle çizildi.</p>
     </section>
 
-    <section role="tabpanel" id="filee" aria-labelledby="tab-filee" hidden>
-      <div class="intro">
-        <div>
-          <h2>Filee</h2>
-          <p class="tagline">Sürükle-bırak ile çalışan ücretsiz, açık kaynak dosya dönüştürücü.</p>
-          <p>Bir tuşa basılı tutup dosyaları sürükleyin, imlecin yanında açılan halkada istediğiniz biçimin üstüne bırakın. Resim, PDF, Word, Excel, PowerPoint, video, ses, e-kitap ve arşiv dahil 263 biçim; her şey çevrimdışı, dosyalar hiçbir yere yüklenmez.</p>
-          <ul class="chips"><li>Windows</li><li>Linux</li><li>macOS önizleme</li><li>MIT lisansı</li></ul>
-        </div>
-        <ul class="features">
-          <li><b>Halka araç çubuğu</b><span>Biçimler imlecin yanında açılır; düzeni ve sırası ayarlanır.</span></li>
-          <li><b>Hazır ayarlar</b><span>Boyut, döndürme, arka plan ve meta veri seçenekleri biçim başına saklanır.</span></li>
-          <li><b>İzlenen klasörler</b><span>Klasöre düşen dosyalar kendiliğinden dönüştürülür.</span></li>
-        </ul>
-      </div>
-      <p class="note">Filee'nin geliştiricisi KnifeLemon'dur; ben projenin bir çatalını (fork) tutuyorum. Görseller projenin kendi belgelerinden alındı.</p>
-      <div class="gallery wide">
-        <figure><img src="img/filee/banner.jpg" alt="Filee: Drag. Drop. Converted. Biçim halkası" loading="lazy" width="1280" height="640"><figcaption>Biçim halkası</figcaption></figure>
-        <figure><img src="img/filee/toolbar.jpg" alt="Halka araç çubuğu ayarları" loading="lazy" width="1080" height="820"><figcaption>Halka araç çubuğu</figcaption></figure>
-        <figure><img src="img/filee/presets.jpg" alt="Hazır ayarlar ekranı" loading="lazy" width="1080" height="820"><figcaption>Hazır ayarlar</figcaption></figure>
-      </div>
-    </section>
   </main>
 
   <footer>
