@@ -1,29 +1,284 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RouteLab</title>
+  <title>RouteLab · Ertuğrul Erzin projeleri</title>
   <meta name="application-name" content="RouteLab">
   <meta property="og:site_name" content="RouteLab">
-  <meta property="og:title" content="RouteLab">
+  <meta property="og:title" content="RouteLab · Ertuğrul Erzin projeleri">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ertugrulerzin.github.io/">
-  <meta name="description" content="Official RouteLab website and Google OAuth domain verification root.">
+  <meta name="description" content="Official RouteLab website and Google OAuth domain verification root. Ertuğrul Erzin'in projeleri: RouteLab, Kumanda, Yakala, Canlı Altyazı ve diğerleri.">
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111827; color: #f9fafb; font: 18px system-ui, sans-serif; }
-    main { max-width: 680px; padding: 48px; text-align: center; }
-    h1 { color: #f59e0b; font-size: 3rem; margin-bottom: 12px; }
-    p { line-height: 1.6; color: #d1d5db; }
-    a { color: #60a5fa; }
+    :root {
+      --bg: #f6f5f2; --surface: #ffffff; --ink: #1c1b19; --muted: #66625b; --line: #e3e0da;
+      --accent: #8a1f45; --accent-ink: #ffffff; --chip: #f0ece6; --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141312; --surface: #1d1c1a; --ink: #f2efe9; --muted: #a8a39a; --line: #2f2d2a;
+        --accent: #e07a9d; --accent-ink: #1b0b11; --chip: #26241f; --shadow: 0 1px 2px rgb(0 0 0 / .4);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    header.wrap { padding-top: 48px; padding-bottom: 20px; }
+    header h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; }
+    header p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+    .contact { margin-top: 12px; font-size: .95rem; }
+
+    nav[role="tablist"] { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 10px 0 0; }
+    nav[role="tablist"]::-webkit-scrollbar { display: none; }
+    [role="tab"] { flex: none; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: .95rem;
+      padding: 10px 14px 12px; border-bottom: 3px solid transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    [role="tab"]:hover { color: var(--ink); }
+    [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+    [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+    [role="tab"] img { width: 22px; height: 22px; border-radius: 6px; }
+
+    section[role="tabpanel"] { padding: 32px 0 56px; scroll-margin-top: 64px; }
+    section[hidden] { display: none; }
+    .intro { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+    .intro > * { min-width: 0; }
+    @media (min-width: 820px) { .intro { grid-template-columns: 1.15fr .85fr; } }
+    h2 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -0.01em; line-height: 1.2; display: flex; align-items: center; gap: 12px; }
+    h2 img { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--shadow); }
+    .tagline { margin: 0 0 16px; color: var(--muted); font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .chips li { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: .85rem; color: var(--muted); }
+    .features { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .features li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .features b { display: block; }
+    .features span { color: var(--muted); font-size: .95rem; }
+    .note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none;
+      font-weight: 600; padding: 10px 18px; border-radius: 10px; margin: 4px 0 16px; }
+
+    .gallery { margin-top: 32px; display: grid; gap: 16px; }
+    .gallery.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+    .gallery.phones { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    @media (min-width: 820px) { .gallery.phones { grid-template-columns: repeat(5, 1fr); } }
+    figure { margin: 0; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+    .phones figure img { border-radius: 18px; }
+    figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>RouteLab</h1>
-    <p><strong>RouteLab</strong> is the official RouteLab app website. RouteLab is a cross-platform networking toolkit and dual-pane file manager.</p>
-    <p><a href="https://ertugrulerzin.github.io/RouteLab-site/">Official RouteLab website</a></p>
-    <p><a href="privacy.html">RouteLab Privacy Policy</a></p>
+  <header class="wrap">
+    <h1>Ertuğrul Erzin</h1>
+    <p>Ağ araçları, akıllı TV kumandası, video ve altyazı uygulamaları. iPhone, Mac, Android ve Windows için geliştirdiğim projeler.</p>
+    <p class="contact">İletişim: <a href="mailto:ertugrul.erzin@gmail.com">ertugrul.erzin@gmail.com</a></p>
+  </header>
+
+  <nav class="wrap" role="tablist" aria-label="Projeler">
+    <button role="tab" id="tab-routelab" aria-controls="routelab" aria-selected="true"><img src="img/routelab/icon.png" alt="">RouteLab</button>
+    <button role="tab" id="tab-kumanda" aria-controls="kumanda" aria-selected="false" tabindex="-1"><img src="img/kumanda/icon.png" alt="">Kumanda</button>
+    <button role="tab" id="tab-masaustu" aria-controls="masaustu" aria-selected="false" tabindex="-1">Kumanda Masaüstü</button>
+    <button role="tab" id="tab-yakala" aria-controls="yakala" aria-selected="false" tabindex="-1">Yakala</button>
+    <button role="tab" id="tab-altyazi" aria-controls="altyazi" aria-selected="false" tabindex="-1">Canlı Altyazı</button>
+    <button role="tab" id="tab-filee" aria-controls="filee" aria-selected="false" tabindex="-1">Filee</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- RouteLab: kept first and visible by default (Google OAuth homepage verification). -->
+    <section role="tabpanel" id="routelab" aria-labelledby="tab-routelab">
+      <div class="intro">
+        <div>
+          <h2><img src="img/routelab/icon.png" alt="">RouteLab</h2>
+          <p class="tagline"><strong>RouteLab</strong> is the official RouteLab app website. RouteLab is a cross-platform networking toolkit and dual-pane file manager.</p>
+          <p>RouteLab, ağ yöneticileri ve öğrenciler için hepsi bir arada bir ağ araç kutusu. Günlük teşhisten trafik testine, IP hesaplamadan BGP/CCNA çalışmasına kadar onlarca araç tek uygulamada.</p>
+          <ul class="chips"><li>iPhone</li><li>iPad</li><li>Mac</li><li>Android</li><li>Windows</li></ul>
+          <p><a href="https://ertugrulerzin.github.io/RouteLab-site/">Official RouteLab website</a> · <a href="privacy.html">RouteLab Privacy Policy</a></p>
+        </div>
+        <ul class="features">
+          <li><b>Ağ teşhisi</b><span>Ping, traceroute, MTR, DNS sorgusu, port ve ağ taraması, akıllı teşhis.</span></li>
+          <li><b>Hesaplayıcılar</b><span>IPv4/IPv6 alt ağ, CIDR, MTU, birim dönüştürücü, kablo ve optik başvuru.</span></li>
+          <li><b>Trafik</b><span>iperf3 istemcisi ve trafik üreteci; TCP/UDP, gönderme ve alma.</span></li>
+          <li><b>Uzaktan erişim</b><span>SSH/Telnet terminali, Wake on LAN, NTP istemcisi.</span></li>
+          <li><b>Laboratuvar</b><span>BGP ve CCNA soruları, protokol notları, RFC kütüphanesi.</span></li>
+          <li><b>Dosyalar</b><span>Çift bölmeli dosya yöneticisi.</span></li>
+        </ul>
+      </div>
+      <div class="gallery wide">
+        <figure><a href="img/routelab/catalog.jpg"><img src="img/routelab/catalog.jpg" alt="RouteLab tüm araçlar ekranı, koyu tema" loading="lazy" width="1280" height="820"></a><figcaption>Tüm araçlar</figcaption></figure>
+        <figure><a href="img/routelab/map.jpg"><img src="img/routelab/map.jpg" alt="IP konumunu harita üzerinde gösteren ekran" loading="lazy" width="1100" height="720"></a><figcaption>IP konumu haritası</figcaption></figure>
+        <figure><a href="img/routelab/iperf.jpg"><img src="img/routelab/iperf.jpg" alt="iperf3 trafik testi ekranı" loading="lazy" width="1100" height="720"></a><figcaption>iperf3 trafik testi</figcaption></figure>
+        <figure><a href="img/routelab/ipcalc.jpg"><img src="img/routelab/ipcalc.jpg" alt="IP hesaplayıcı sonuçları" loading="lazy" width="1100" height="720"></a><figcaption>IP hesaplayıcı</figcaption></figure>
+        <figure><a href="img/routelab/quiz.jpg"><img src="img/routelab/quiz.jpg" alt="BGP sorusu soran laboratuvar ekranı" loading="lazy" width="1100" height="720"></a><figcaption>Laboratuvar: BGP soruları</figcaption></figure>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="kumanda" aria-labelledby="tab-kumanda" hidden>
+      <div class="intro">
+        <div>
+          <h2><img src="img/kumanda/icon.png" alt="">Kumanda</h2>
+          <p class="tagline">Akıllı TV ve TV kutuları için iPhone kumandası.</p>
+          <p>Telefonunu aynı ağdaki televizyonun ve Android TV kutunun kumandasına dönüştürür. Tuşlar tek elle erişilecek yerde; bağlantı ya da komut başarısız olursa bunu açıkça söyler.</p>
+          <ul class="chips"><li>iPhone</li><li>Ücretsiz</li><li>Türkçe ve İngilizce</li></ul>
+          <a class="cta" href="https://apps.apple.com/tr/app/id6835043961">App Store'dan indir</a>
+        </div>
+        <ul class="features">
+          <li><b>Günlük kumanda</b><span>Yön tuşları, OK, ses, kanal, geri ve ana ekran.</span></li>
+          <li><b>TV kutusu</b><span>Wi-Fi üzerinden kutuya doğrudan komut; sayı tuşları ve medya tuşları.</span></li>
+          <li><b>Uygulamalar ve girişler</b><span>Kurulu uygulamaları ve girişleri listele, sık kullanılanları sabitle.</span></li>
+          <li><b>Klavye ve dokunmatik</b><span>Telefon klavyesiyle TV'ye yaz; ekranı fare alanı olarak kullan.</span></li>
+          <li><b>Birden çok cihaz</b><span>Ağdaki televizyonları bul, aralarında geç, TV'yi ağ üzerinden uyandır.</span></li>
+        </ul>
+      </div>
+      <div class="gallery phones">
+        <figure><img src="img/kumanda/shot1.jpg" alt="Kumanda ana ekranı: yön tuşları ve ses" loading="lazy" width="598" height="1300"><figcaption>TV kumandası</figcaption></figure>
+        <figure><img src="img/kumanda/shot2.jpg" alt="TV kutusu kumandası" loading="lazy" width="598" height="1300"><figcaption>Kutu kumandası</figcaption></figure>
+        <figure><img src="img/kumanda/shot3.jpg" alt="Sayı ve medya tuşları" loading="lazy" width="598" height="1300"><figcaption>Sayı ve medya tuşları</figcaption></figure>
+        <figure><img src="img/kumanda/shot4.jpg" alt="TV uygulamaları listesi" loading="lazy" width="598" height="1300"><figcaption>Uygulamalar</figcaption></figure>
+        <figure><img src="img/kumanda/shot5.jpg" alt="Kayıtlı cihazlar ekranı" loading="lazy" width="598" height="1300"><figcaption>Cihazlar</figcaption></figure>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="masaustu" aria-labelledby="tab-masaustu" hidden>
+      <div class="intro">
+        <div>
+          <h2>Kumanda Masaüstü</h2>
+          <p class="tagline">Aynı kumanda; Mac, Windows ve Android için.</p>
+          <p>Kumanda'nın tek kod tabanıyla (Flutter) yazılmış çok platformlu sürümü. Bilgisayarın klavyesi ve faresiyle televizyonu yönetmek için tasarlandı. Açık kaynak, MIT lisanslı.</p>
+          <ul class="chips"><li>Mac</li><li>Windows</li><li>Android</li><li>Açık kaynak</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>Kumanda</b><span>Yön tuşları, ses, kanal; kontrol hedefi TV ya da kutu.</span></li>
+          <li><b>İşaretçisiz gezinme</b><span>Kaydırarak yön, dokunarak OK: TV'de imleç çıkmadan gezin.</span></li>
+          <li><b>Klavye</b><span>Bilgisayardan TV'deki arama ve metin alanlarına yaz.</span></li>
+          <li><b>Uygulamalar, kanallar, kısayollar</b><span>Listeler, arama ve sabitlenen kısayollar.</span></li>
+        </ul>
+      </div>
+      <div class="gallery wide">
+        <figure><img src="img/masaustu/mac-remote.jpg" alt="Mac'te kumanda ekranı" loading="lazy" width="1280" height="960"><figcaption>Mac: kumanda</figcaption></figure>
+        <figure><img src="img/masaustu/mac-keyboard.jpg" alt="Mac'te klavye ekranı" loading="lazy" width="1280" height="960"><figcaption>Mac: klavye</figcaption></figure>
+      </div>
+      <div class="gallery phones">
+        <figure><img src="img/masaustu/android-remote.jpg" alt="Android telefonda kumanda" loading="lazy" width="599" height="1300"><figcaption>Android</figcaption></figure>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="yakala" aria-labelledby="tab-yakala" hidden>
+      <div class="intro">
+        <div>
+          <h2>Yakala</h2>
+          <p class="tagline">Web sayfalarındaki videoları bulan ve MP4 olarak kaydeden uygulama.</p>
+          <p>İçindeki tarayıcıda sayfayı açıp videoyu oynatmak yeter: Yakala oynayan videoyu bulur, kaliteyi ve altyazıyı seçtirir, indirir. Kendi oynatıcısı altyazı gösterir ve videoyu AirPlay ile TV'ye gönderir.</p>
+          <ul class="chips"><li>Mac</li><li>iPhone</li><li>Android</li><li>Windows</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>HLS, DASH ve düz dosya</b><span>Paralel parça indirme, şifreli parçaları çözme, ses ve altyazıyı birleştirme.</span></li>
+          <li><b>Aralık</b><span>Videonun yalnızca istenen dakikalarını indir.</span></li>
+          <li><b>Kaldığı yerden devam</b><span>Duraklat, uygulamayı kapat; indirme aynı yerden sürer.</span></li>
+          <li><b>Tarayıcı</b><span>Sekmeler, geçmiş, yer imleri ve reklam engelleyici.</span></li>
+          <li><b>Oynatıcı ve TV</b><span>Altyazı dosyası ekleme, AirPlay ile TV'ye gönderme, IPTV listeleri.</span></li>
+        </ul>
+      </div>
+      <p class="note">Yakala yalnızca indirme hakkına sahip olduğunuz içerikler içindir.</p>
+      <div class="gallery phones">
+        <figure><img src="img/yakala/home.jpg" alt="Yakala tarayıcı ana ekranı ve nasıl çalışır adımları" loading="lazy" width="598" height="1300"><figcaption>Nasıl çalışır</figcaption></figure>
+        <figure><img src="img/yakala/browser.jpg" alt="Tarayıcıda oynayan videonun bulunması" loading="lazy" width="598" height="1300"><figcaption>Oynayan video bulundu</figcaption></figure>
+        <figure><img src="img/yakala/downloads.jpg" alt="İndirmeler listesi" loading="lazy" width="598" height="1300"><figcaption>İndirmeler</figcaption></figure>
+      </div>
+      <p class="note">Ekran görüntülerinde Apple'ın HLS örnek yayını kullanıldı.</p>
+    </section>
+
+    <section role="tabpanel" id="altyazi" aria-labelledby="tab-altyazi" hidden>
+      <div class="intro">
+        <div>
+          <h2>Canlı Altyazı</h2>
+          <p class="tagline">Bilgisayarda çalan her sese anlık altyazı.</p>
+          <p>Tarayıcı, video oynatıcı ya da toplantı uygulaması fark etmez: çalan sesi dinler, yazıya döker ve çevirir. İngilizce konuşmayı Türkçe altyazıya, Türkçe konuşmayı İngilizce altyazıya çevirir. Tanıma ve çeviri cihazda çalışır.</p>
+          <ul class="chips"><li>Mac</li><li>Windows</li><li>Cihazda çalışır</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>Taslak çeviri</b><span>Cümle bitmeden soluk bir taslak görünür, cümle bitince kesin altyazı yerine geçer.</span></li>
+          <li><b>Dil algılama</b><span>Videonun dili İngilizce ↔ Türkçe kendiliğinden algılanır.</span></li>
+          <li><b>Daha doğru Türkçe</b><span>Türkçe tanıma için isteğe bağlı Whisper modeli.</span></li>
+          <li><b>Sesli çeviri</b><span>Toplantılarda konuşmanızı çevirip karşı tarafa sesli iletir.</span></li>
+          <li><b>Yerleştirme</b><span>Altyazı kutusu ekranda istenen yere taşınır, yazı boyutu ayarlanır.</span></li>
+        </ul>
+      </div>
+      <div class="gallery wide">
+        <figure><img src="img/altyazi/en-tr.jpg" alt="İngilizce konuşmanın Türkçe altyazısı, taslak satırı ve orijinal cümle" loading="lazy" width="1280" height="720"><figcaption>İngilizce → Türkçe, taslak ve orijinal satır</figcaption></figure>
+        <figure><img src="img/altyazi/tr-en.jpg" alt="Türkçe konuşmanın İngilizce altyazısı" loading="lazy" width="1280" height="720"><figcaption>Türkçe → İngilizce (toplantı)</figcaption></figure>
+      </div>
+      <p class="note">Görseller temsilidir: altyazı kutusu uygulamanın kendi görünümüyle çizildi.</p>
+    </section>
+
+    <section role="tabpanel" id="filee" aria-labelledby="tab-filee" hidden>
+      <div class="intro">
+        <div>
+          <h2>Filee</h2>
+          <p class="tagline">Sürükle-bırak ile çalışan ücretsiz, açık kaynak dosya dönüştürücü.</p>
+          <p>Bir tuşa basılı tutup dosyaları sürükleyin, imlecin yanında açılan halkada istediğiniz biçimin üstüne bırakın. Resim, PDF, Word, Excel, PowerPoint, video, ses, e-kitap ve arşiv dahil 263 biçim; her şey çevrimdışı, dosyalar hiçbir yere yüklenmez.</p>
+          <ul class="chips"><li>Windows</li><li>Linux</li><li>macOS önizleme</li><li>MIT lisansı</li></ul>
+        </div>
+        <ul class="features">
+          <li><b>Halka araç çubuğu</b><span>Biçimler imlecin yanında açılır; düzeni ve sırası ayarlanır.</span></li>
+          <li><b>Hazır ayarlar</b><span>Boyut, döndürme, arka plan ve meta veri seçenekleri biçim başına saklanır.</span></li>
+          <li><b>İzlenen klasörler</b><span>Klasöre düşen dosyalar kendiliğinden dönüştürülür.</span></li>
+        </ul>
+      </div>
+      <p class="note">Filee'nin geliştiricisi KnifeLemon'dur; ben projenin bir çatalını (fork) tutuyorum. Görseller projenin kendi belgelerinden alındı.</p>
+      <div class="gallery wide">
+        <figure><img src="img/filee/banner.jpg" alt="Filee: Drag. Drop. Converted. Biçim halkası" loading="lazy" width="1280" height="640"><figcaption>Biçim halkası</figcaption></figure>
+        <figure><img src="img/filee/toolbar.jpg" alt="Halka araç çubuğu ayarları" loading="lazy" width="1080" height="820"><figcaption>Halka araç çubuğu</figcaption></figure>
+        <figure><img src="img/filee/presets.jpg" alt="Hazır ayarlar ekranı" loading="lazy" width="1080" height="820"><figcaption>Hazır ayarlar</figcaption></figure>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ertuğrul Erzin · <a href="mailto:ertugrul.erzin@gmail.com">ertugrul.erzin@gmail.com</a></span>
+      <span><a href="privacy.html">RouteLab Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      function show(id, focus) {
+        var found = false;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          if (on) found = true;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+          if (on) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+        return found;
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          var id = t.getAttribute('aria-controls');
+          show(id);
+          history.replaceState(null, '', id === 'routelab' ? location.pathname : '#' + id);
+        });
+        t.addEventListener('keydown', function (e) {
+          var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+          if (n === null) return;
+          e.preventDefault();
+          var next = tabs[(n + tabs.length) % tabs.length];
+          next.click(); next.focus();
+        });
+      });
+      var start = location.hash.slice(1);
+      if (start && !show(start)) show('routelab');
+      window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h) show(h); });
+    })();
+  </script>
 </body>
 </html>
